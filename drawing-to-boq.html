@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Drawing to Priced BOQ – Arbab Ali Thebo, Remote QS</title>
+<meta name="description" content="Remote quantity takeoffs and priced BOQs for UK subcontractors. Back in 48 hours. First one free.">
+<style>
+  :root{--navy:#0D1B33;--navy2:#13264a;--orange:#F28C28;--cream:#f4efe6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--navy);color:#fff;font-family:"Arial Narrow",Arial,Helvetica,sans-serif;overflow-x:clip}
+  .hero{height:300vh;position:relative}
+  .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+  .layer{position:absolute;left:0;right:0;bottom:0;will-change:transform}
+  .layer svg{display:block;width:100%;height:auto}
+  .sky{inset:0;background:linear-gradient(#0b1630 0%,#1d3563 55%,#e9874a 100%)}
+  .sun{position:absolute;width:22vmin;height:22vmin;border-radius:50%;background:radial-gradient(#ffd9a8,#F28C28 60%,transparent 70%);left:62%;top:38%;filter:blur(1px)}
+  .title{position:absolute;left:6vw;top:14vh;max-width:640px;z-index:20}
+  .title h1{font-size:clamp(38px,7vw,92px);line-height:.92;font-weight:800;letter-spacing:-1px;text-transform:uppercase}
+  .title h1 span{color:var(--orange)}
+  .title p{margin-top:16px;font-size:clamp(16px,2vw,22px);opacity:.9;font-family:Arial,sans-serif}
+  .hint{position:absolute;top:4vh;left:50%;transform:translateX(-50%);z-index:20;font:13px Arial;letter-spacing:3px;opacity:.8}
+  .hint::after{content:"";display:block;width:2px;height:28px;background:var(--orange);margin:8px auto 0;animation:drop 1.4s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .reveal{position:absolute;right:6vw;top:22vh;z-index:20;width:min(420px,80vw);opacity:0;transform:translateY(40px);transition:none}
+  .card{background:rgba(13,27,51,.88);border:2px solid var(--orange);border-radius:10px;padding:22px 24px;font-family:Arial,sans-serif}
+  .card h3{color:var(--orange);font-size:14px;letter-spacing:2px;margin-bottom:12px}
+  .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+  .row b{color:#fff}
+  .tot{display:flex;justify-content:space-between;margin-top:12px;font-weight:700;color:var(--orange);font-size:18px}
+  section.info{min-height:100vh;background:var(--cream);color:var(--navy);padding:12vh 6vw;font-family:Arial,sans-serif}
+  section.info h2{font-family:"Arial Narrow",Arial;font-size:clamp(30px,5vw,58px);text-transform:uppercase;line-height:1}
+  section.info h2 span{color:var(--orange)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:6vh}
+  .step{border:2px solid var(--navy);border-radius:10px;padding:22px;opacity:0;transform:translateY(30px);transition:all .7s ease}
+  .step.on{opacity:1;transform:none}
+  .step .n{color:var(--orange);font-weight:800;font-size:34px}
+  .step h4{margin:8px 0 6px;font-size:18px}
+  .strip{background:var(--orange);color:var(--navy);text-align:center;padding:26px;font:800 clamp(18px,3vw,30px) "Arial Narrow",Arial;text-transform:uppercase}
+  .tag{position:fixed;top:10px;right:12px;z-index:99;background:var(--orange);color:var(--navy);font:700 11px Arial;padding:5px 9px;border-radius:4px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="tag">DEMO – FICTIONAL DATA</div>
+
+<div class="hero" id="hero">
+  <div class="stage">
+    <div class="layer sky" data-speed="0"></div>
+    <div class="sun" data-speed="0.15"></div>
+
+    <!-- far city -->
+    <div class="layer" data-speed="0.12" style="bottom:22vh">
+      <svg viewBox="0 0 1600 300" preserveAspectRatio="none"><g fill="#2a3f6b">
+        <rect x="0" y="140" width="120" height="160"/><rect x="130" y="90" width="80" height="210"/><rect x="220" y="160" width="140" height="140"/>
+        <rect x="380" y="60" width="70" height="240"/><rect x="460" y="130" width="160" height="170"/><rect x="640" y="100" width="90" height="200"/>
+        <rect x="750" y="170" width="200" height="130"/><rect x="970" y="80" width="80" height="220"/><rect x="1070" y="150" width="150" height="150"/>
+        <rect x="1240" y="110" width="100" height="190"/><rect x="1360" y="160" width="240" height="140"/></g></svg>
+    </div>
+
+    <!-- crane + frame -->
+    <div class="layer" data-speed="0.3" style="bottom:12vh">
+      <svg viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice"><g stroke="#F28C28" stroke-width="6" fill="none">
+        <path d="M1180 520 V60 M1210 520 V60 M1180 60 H1210"/>
+        <path d="M1180 120 L1210 160 L1180 200 L1210 240 L1180 280 L1210 320 L1180 360 L1210 400 L1180 440 L1210 480"/>
+        <path d="M900 70 H1480 M1180 70 L1260 20 L1480 70"/><path d="M1400 70 V200"/><rect x="1385" y="200" width="30" height="22" fill="#F28C28"/>
+        <rect x="940" y="74" width="60" height="40" fill="#F28C28"/></g>
+        <g fill="none" stroke="#c9d3e6" stroke-width="5" transform="translate(260,0)">
+        <path d="M420 520 V230 M560 520 V230 M700 520 V230 M840 520 V230"/>
+        <path d="M400 230 H860 M400 330 H860 M400 430 H860"/></g>
+        <g fill="#3b5486" opacity=".55" transform="translate(260,0)"><rect x="420" y="430" width="420" height="90"/><rect x="420" y="330" width="280" height="100"/></g></svg>
+    </div>
+
+    <!-- foreground ground + machinery -->
+    <div class="layer" data-speed="0.6" style="bottom:-2vh">
+      <svg viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 120 Q400 80 800 110 T1600 100 V260 H0Z" fill="#0a1426"/>
+        <g transform="translate(180,40)"><rect x="0" y="60" width="200" height="50" rx="8" fill="#F28C28"/><rect x="120" y="20" width="70" height="45" rx="6" fill="#F28C28"/>
+          <circle cx="40" cy="120" r="22" fill="#111"/><circle cx="160" cy="120" r="22" fill="#111"/>
+          <path d="M10 70 L-70 10 L-110 40" stroke="#F28C28" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-110 40 l-25 25 h40z" fill="#F28C28"/></g>
+        <g transform="translate(1250,70)" fill="#F28C28"><rect x="0" y="20" width="150" height="45" rx="6"/><rect x="100" y="0" width="45" height="25" rx="4"/>
+          <circle cx="30" cy="75" r="16" fill="#111"/><circle cx="120" cy="75" r="16" fill="#111"/></g>
+        <g fill="#fff" opacity=".85"><circle cx="760" cy="110" r="9"/><rect x="752" y="120" width="16" height="34" rx="5"/>
+          <circle cx="820" cy="108" r="9"/><rect x="812" y="118" width="16" height="34" rx="5"/></g>
+        <g fill="#F28C28"><path d="M752 101 h16 v-6 a8 8 0 0 0 -16 0z"/><path d="M812 99 h16 v-6 a8 8 0 0 0 -16 0z"/></g></svg>
+    </div>
+
+    <div class="title" id="title">
+      <h1>From drawing<br>to <span>priced BOQ</span></h1>
+      <p>Remote quantity takeoffs for UK subcontractors. Back in 48 hours.</p>
+    </div>
+
+    <div class="reveal" id="boq">
+      <div class="card">
+        <h3>SAMPLE PACKAGE · DRYLINING</h3>
+        <div class="row"><span>Partition type A (m²)</span><b class="cnt" data-to="1240">0</b></div>
+        <div class="row"><span>MF ceilings (m²)</span><b class="cnt" data-to="860">0</b></div>
+        <div class="row"><span>Bulkheads (m)</span><b class="cnt" data-to="312">0</b></div>
+        <div class="row"><span>Door openings (nr)</span><b class="cnt" data-to="96">0</b></div>
+        <div class="tot"><span>Package value</span><span>£<b class="cnt" data-to="68450">0</b></span></div>
+      </div>
+    </div>
+    <div class="hint" id="hint">SCROLL</div>
+  </div>
+</div>
+
+<section class="info">
+  <h2>How it <span>works</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h4>Send drawings</h4><p>PDF or DWG, plus the spec if you have it.</p></div>
+    <div class="step"><div class="n">02</div><h4>Measured &amp; marked up</h4><p>Every quantity coloured on the drawing so you can check it.</p></div>
+    <div class="step"><div class="n">03</div><h4>Excel BOQ back</h4><p>Clear quantities and assumptions, ready to price.</p></div>
+    <div class="step"><div class="n">04</div><h4>First one free</h4><p>Judge the work before you pay anything.</p></div>
+  </div>
+</section>
+<div class="strip">Let's connect · <a href="mailto:arbabalithebo92@gmail.com" style="color:#fff">arbabalithebo92@gmail.com</a> · <a href="https://wa.me/923445612046" style="color:#fff">WhatsApp +92 344 5612046</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSee8oksDbECgx2yQFMiluKVhWIVnfFZbQZdYuIst71AYxy5xw/viewform" style="color:#fff;font-weight:bold">Get your first takeoff free →</a></div>
+
+<script>
+const hero=document.getElementById('hero'), layers=[...document.querySelectorAll('[data-speed]')];
+const title=document.getElementById('title'), boq=document.getElementById('boq'), hint=document.getElementById('hint');
+const cnts=[...document.querySelectorAll('.cnt')];
+function tick(){
+  const max=hero.offsetHeight-innerHeight, y=Math.min(Math.max(scrollY,0),max), p=max?y/max:0;
+  layers.forEach(l=>{const s=+l.dataset.speed; l.style.transform=`translateY(${p*s*160}px) scale(${1+s*p*0.35})`;});
+  title.style.opacity=1-p*2.2; title.style.transform=`translateY(${-p*160}px)`;
+  hint.style.opacity=1-p*4;
+  const r=Math.min(Math.max((p-0.35)/0.3,0),1);
+  boq.style.opacity=r; boq.style.transform=`translateY(${(1-r)*40}px)`;
+  cnts.forEach(c=>c.textContent=Math.round(+c.dataset.to*r).toLocaleString('en-GB'));
+}
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true}); tick();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.3});
+document.querySelectorAll('.step').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
