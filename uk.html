@@ -107,13 +107,49 @@ section>h2{border-top:var(--rule-bar) solid var(--color-ink);padding-top:var(--s
 @media (max-width:40rem){table{font-size:.8125rem}td,th{padding:var(--space-xs) var(--space-2xs)}}
 .ph{font-size:1.15rem;margin-bottom:var(--space-xs);max-width:none}
 
+.nav .links{display:flex;gap:var(--space-sm);align-items:center}
+.nav .links a.t{font-size:.9375rem;text-decoration:none;font-weight:500}
+.cur{display:inline-flex;border:2px solid var(--color-ink);margin-bottom:var(--space-lg)}
+.cur button{border:0;background:var(--color-paper-2);padding:var(--space-xs) var(--space-md);cursor:pointer;font-weight:500;color:var(--color-ink);transition:background-color var(--dur-micro) var(--ease-out)}
+.cur button+button{border-left:2px solid var(--color-ink)}
+.cur button[aria-pressed="true"]{background:var(--color-ink);color:var(--color-plate-ink)}
+.cur button:hover{background:var(--color-paper-3)}
+.cur button[aria-pressed="true"]:hover{background:var(--color-ink)}
+.cur button:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap-columns)}
+.price{background:var(--color-plate);border:var(--rule-bar) solid var(--color-ink);padding:var(--space-lg);display:flex;flex-direction:column;gap:var(--space-xs)}
+.price.hi{box-shadow:var(--shadow-card)}
+.price .amt{font-family:var(--font-display);font-weight:700;font-size:var(--text-display-s);line-height:1}
+.price .amt small{font-family:var(--font-body);font-weight:400;font-size:var(--text-sm);color:var(--color-muted)}
+.price ul{margin:var(--space-xs) 0 0;padding-left:var(--space-md);font-size:.9375rem}
+.note{margin-top:var(--space-lg);max-width:70ch}
+.order{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-xl)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md)}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:500;font-size:.9375rem;margin-bottom:var(--space-2xs)}
+input,select,textarea{width:100%;padding:var(--space-sm);border:2px solid var(--color-ink);background:var(--color-plate-ink);color:var(--color-ink);border-radius:0;transition:border-color var(--dur-micro) var(--ease-out)}
+input:hover,select:hover,textarea:hover{border-color:var(--color-accent-deep)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--color-focus);outline-offset:1px}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--color-error)}
+input:disabled{opacity:.5;cursor:not-allowed}
+.err{color:var(--color-error);font-size:.875rem;min-height:1.2em;margin-top:var(--space-3xs)}
+.hint{font-size:.8125rem;color:var(--color-muted);margin-top:var(--space-3xs)}
+.est{grid-column:1/-1;background:var(--color-ink);color:var(--color-plate-ink);padding:var(--space-md);font-weight:500}
+.done{grid-column:1/-1;border:2px solid var(--color-success);padding:var(--space-md);background:var(--color-plate)}
+.side{border-left:var(--rule-bar) solid var(--color-ink);padding-left:var(--space-lg)}
+.side h3{margin-bottom:var(--space-sm)}
+.side ol{padding-left:var(--space-md);margin:0 0 var(--space-lg)}
+.side li{margin-bottom:var(--space-xs)}
+@media (max-width:60rem){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:var(--rule-bar) solid var(--color-ink);padding-top:var(--space-lg)}}
+@media (max-width:40rem){.prices,form{grid-template-columns:minmax(0,1fr)}.nav .links a.t{display:none}}
+
 </style></head><body>
 <div class="container">
-<nav class="nav" aria-label="Main"><a class="mark" href="#top">Arbab Ali Thebo, QS</a><a class="btn sec" href="#contact">Send drawings</a></nav>
+<nav class="nav" aria-label="Main"><a class="mark" href="#top">Arbab Ali Thebo, QS</a><span class="links"><a class="t" href="#prices">Prices</a><a class="btn sec" href="#order">Order a takeoff</a></span></nav>
 <header class="hero" id="top">
 <div><h1>Takeoffs back in 48 hours</h1>
 <p class="lead">Remote quantity surveying for UK subcontractors and groundworks contractors.</p>
-<div class="acts"><a class="btn" href="mailto:arbabalithebo92@gmail.com?subject=Takeoff%20request">Get a free first takeoff</a><a class="btn sec" href="#sample">See a sample</a></div></div>
+<div class="acts"><a class="btn" href="#order">Get a free first takeoff</a><a class="btn sec" href="#sample">See a sample</a></div></div>
 <figure class="plate" id="sample" style="margin:0">
 <h2 class="ph">Sample: drylining takeoff, level 1</h2>
 <p class="cap">Fictional drawing, for illustration. Every line traced to a drawing reference.</p>
@@ -150,6 +186,35 @@ section>h2{border-top:var(--rule-bar) solid var(--color-ink);padding-top:var(--s
 <div class="plate"><h3>Subcontractors</h3><ul><li>Price more tenders without working evenings</li><li>Overflow cover when your estimator is full</li><li>Variations measured from the revised drawing</li></ul></div>
 <div class="plate"><h3>Groundworks and main contractors</h3><ul><li>Excavation, concrete and rebar quantities</li><li>Earthworks cut and fill from levels</li><li>A second check on a BOQ before you submit</li></ul></div>
 </div></section>
+<section aria-labelledby="s4" id="prices"><h2 id="s4">Fixed prices</h2>
+<div class="cur" role="group" aria-label="Currency"><button type="button" data-c="GBP" aria-pressed="true">£ GBP</button><button type="button" data-c="USD" aria-pressed="false">$ USD</button><button type="button" data-c="AED" aria-pressed="false">AED</button></div>
+<div class="prices">
+<div class="price hi"><h3>Standard takeoff</h3><p class="amt" data-p="50,60,230">£50</p><ul><li>One trade, up to 10 drawings</li><li>Excel and marked-up PDF</li><li>Back in 48 hours</li></ul></div>
+<div class="price"><h3>Large takeoff</h3><p class="amt" data-p="100,120,460">£100</p><ul><li>Multi-unit or 10+ drawings</li><li>Excel and marked-up PDF</li><li>Back in 3 working days</li></ul></div>
+<div class="price"><h3>BOQ or application check</h3><p class="amt" data-p="49,60,225">£49</p><ul><li>BOQ, valuation or pay less notice</li><li>Short report of what is wrong</li><li>Back in 48 hours</li></ul></div>
+<div class="price"><h3>Earthworks</h3><p class="amt"><small>from</small> <span data-p="90,115,420">£90</span></p><ul><li>Cut and fill from levels or sections</li><li>Volumes by area, with sections</li><li>Back in 3 working days</li></ul></div>
+</div>
+<p class="note">Your first takeoff is free. After that, the fee is fixed and agreed before I start, and you pay only after delivery: invoice in your currency, bank transfer within 7 days.</p>
+</section>
+<section aria-labelledby="s5" id="order"><h2 id="s5">Order a takeoff</h2>
+<div class="order">
+<form id="of" novalidate>
+<div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><p class="err" id="e-name"></p></div>
+<div><label for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization"><p class="err"></p></div>
+<div><label for="f-em">Email</label><input id="f-em" name="email" type="email" autocomplete="email" required><p class="err" id="e-em"></p></div>
+<div><label for="f-svc">Service</label><select id="f-svc" name="service" required><option value="">Choose one</option><option value="Standard takeoff">Standard takeoff</option><option value="Large takeoff">Large takeoff</option><option value="BOQ or application check">BOQ or application check</option><option value="Earthworks">Earthworks</option></select><p class="err" id="e-svc"></p></div>
+<div><label for="f-tr">Trade or package</label><input id="f-tr" name="trade" placeholder="Drylining, groundworks, roofing" required><p class="err" id="e-tr"></p></div>
+<div><label for="f-dl">Needed by</label><input id="f-dl" name="deadline" type="date"><p class="hint">Leave blank for the standard time.</p></div>
+<div class="full"><label for="f-lk">Link to drawings</label><input id="f-lk" name="link" type="url" placeholder="Google Drive, Dropbox or WeTransfer link"><p class="hint">No link? Attach the PDFs to the email that opens next.</p><p class="err" id="e-lk"></p></div>
+<div class="full"><label for="f-nt">Anything I should know</label><textarea id="f-nt" name="notes" rows="3" placeholder="Wall types, levels to include, tender date"></textarea></div>
+<p class="est" id="est" hidden></p>
+<div class="full acts"><button class="btn" type="submit">Send by email</button><button class="btn sec" type="button" id="wa">Send on WhatsApp</button></div>
+<div class="done" id="done" hidden role="status"></div>
+</form>
+<aside class="side"><h3>What happens next</h3>
+<ol><li>I reply within a few hours, UK working time, with the fixed fee and delivery date.</li><li>You say go ahead. Nothing starts without your yes.</li><li>You get the Excel takeoff and a marked-up PDF.</li><li>You pay after delivery. The first job is free.</li></ol>
+<p class="small">Prefer plain email? Send drawings to <a href="mailto:arbabalithebo92@gmail.com">arbabalithebo92@gmail.com</a>.</p></aside>
+</div></section>
 </main>
 <div class="band"><div class="container"><p>17 years measuring on site. Now measuring for you, remotely.</p></div></div>
 <footer class="container foot" id="contact">
@@ -162,4 +227,33 @@ section>h2{border-top:var(--rule-bar) solid var(--color-ink);padding-top:var(--s
 </dl>
 <p class="small">Arbab Ali Thebo, Senior Quantity Surveyor. Based in Sindh, Pakistan, working on UK time for UK clients. Tools: AutoCAD, Bluebeam, PlanSwift, Excel. <a href="index.html">Free calculators</a></p>
 </footer>
+<script>
+(function(){
+var C={GBP:['£',0],USD:['$',1],AED:['AED ',2]},cur='GBP';
+var btns=document.querySelectorAll('.cur button');
+function setCur(c){cur=c;btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c?'true':'false')});
+document.querySelectorAll('[data-p]').forEach(function(el){var v=el.dataset.p.split(',')[C[c][1]];el.textContent=C[c][0]+v});est();}
+btns.forEach(function(b){b.addEventListener('click',function(){setCur(b.dataset.c)})});
+var f=document.getElementById('of');
+var P={'Standard takeoff':'50,60,230','Large takeoff':'100,120,460','BOQ or application check':'49,60,225','Earthworks':'90,115,420'};
+function est(){var e=document.getElementById('est'),v=f.service.value;if(!v){e.hidden=true;return}
+var a=P[v].split(',')[C[cur][1]];e.hidden=false;e.textContent=v+': '+(v==='Earthworks'?'from ':'')+C[cur][0]+a+'. Free if this is your first job with me.';}
+f.service.addEventListener('change',est);
+function chk(){var ok=true;function bad(el,id,msg){var x=document.getElementById(id);if(msg){el.setAttribute('aria-invalid','true');x.textContent=msg;ok=false}else{el.removeAttribute('aria-invalid');x.textContent=''}}
+bad(f.name,'e-name',f.name.value.trim()?'':'Please add your name.');
+bad(f.email,'e-em',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())?'':'Please add a valid email.');
+bad(f.service,'e-svc',f.service.value?'':'Please choose a service.');
+bad(f.trade,'e-tr',f.trade.value.trim()?'':'Please say which trade or package.');
+var l=f.link.value.trim();bad(f.link,'e-lk',(!l||/^https?:\/\/\S+\.\S+/.test(l))?'':'Link should start with https://');
+if(!ok){var first=f.querySelector('[aria-invalid="true"]');if(first)first.focus()}return ok;}
+function body(){var v=f.service.value,a=P[v].split(',')[C[cur][1]];
+return ['Name: '+f.name.value.trim(),'Company: '+(f.company.value.trim()||'-'),'Email: '+f.email.value.trim(),'Service: '+v+' ('+C[cur][0]+a+(v==='Earthworks'?' from':'')+')','Trade/package: '+f.trade.value.trim(),'Needed by: '+(f.deadline.value||'standard time'),'Drawings: '+(f.link.value.trim()||'attached to this email'),'Notes: '+(f.notes.value.trim()||'-')].join('\n');}
+function sent(how){var d=document.getElementById('done');d.hidden=false;d.textContent='Your '+how+' is ready to send. If it did not open, email arbabalithebo92@gmail.com or WhatsApp +92 344 5612046.';}
+f.addEventListener('submit',function(e){e.preventDefault();if(!chk())return;
+var sub='ORDER: '+f.service.value+' - '+(f.company.value.trim()||f.name.value.trim());
+location.href='mailto:arbabalithebo92@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body());sent('email');});
+document.getElementById('wa').addEventListener('click',function(){if(!chk())return;
+window.open('https://wa.me/923445612046?text='+encodeURIComponent('ORDER\n'+body()),'_blank','noopener');sent('WhatsApp message');});
+})();
+</script>
 </body></html>
