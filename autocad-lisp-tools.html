@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AutoCAD LISP tools for QS and surveyors</title>
+<meta name="description" content="Free AutoCAD LISP tools: survey point labels and auto-updating coordinate table, CSV for Total Station, room areas, plaster, skirting, length by layer and block count. By Arbab Ali Thebo, Senior QS.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1433);--card:light-dark(#fff,#111d45);--ink:light-dark(#0b1433,#eef1fa);--mut:light-dark(#53607e,#a9b3d1);--line:light-dark(#dde2ee,#24326a);--navy:#0b1433;--or:#f28c28}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",Arial,sans-serif;overflow-x:clip}
+.w{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:44px 0 36px}
+h1{font:800 clamp(32px,5vw,48px)/1.05 "Red Hat Display",Arial,sans-serif;margin:0 0 14px;max-width:760px}
+header p{color:#c9d1ea;max-width:640px;margin:0;font-size:17px}
+main{padding:30px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h2{font:800 24px/1.15 "Red Hat Display",Arial;margin:0 0 6px}
+.card p{color:var(--mut);margin:0 0 14px}
+table{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:15px}
+td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap;color:var(--or)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;background:var(--or);color:var(--navy);font-weight:600;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h3{font:800 22px "Red Hat Display",Arial;margin:34px 0 10px}
+ol{padding-left:20px;margin:0}li{margin:4px 0}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+.cta{background:var(--or);color:var(--navy);margin-top:34px}
+.cta .w{padding:28px 16px}
+.cta h2{font:800 28px/1.1 "Red Hat Display",Arial;margin:0 0 6px}
+.cta p{margin:0}
+footer{padding:20px 0 40px;color:var(--mut);font-size:13px}
+</style></head><body>
+<header><div class="w">
+<h1>Free AutoCAD LISP tools for QS and surveyors</h1>
+<p>Label survey points, get a coordinate table that updates itself, and pull room areas, plaster, skirting, lengths and block counts straight from the drawing.</p>
+</div></header>
+<main><div class="w">
+<div class="grid">
+<div class="card">
+<h2>Survey Points</h2>
+<p>Point numbers, E/N/Z labels and a coordinate table that keeps up when points move.</p>
+<table>
+<tr><td>PTLABEL</td><td>Number and label POINTs or point blocks with E, N, Z</td></tr>
+<tr><td>PTTABLE</td><td>Coordinate table: PT, Easting, Northing, Elevation</td></tr>
+<tr><td>Auto</td><td>Move, stretch or erase a point and labels and table update. Copy one and it gets the next number</td></tr>
+<tr><td>PTCSV</td><td>PT,E,N,Z file for the Total Station</td></tr>
+<tr><td>PTSET</td><td>Text height and decimals</td></tr>
+</table>
+<a class="btn" href="ArbabSurveyPts.lsp" download>Download ArbabSurveyPts.lsp</a>
+</div>
+<div class="card">
+<h2>QS Takeoff Tools</h2>
+<p>Quick building quantities from plans drawn in mm, cm, m, inches or feet.</p>
+<table>
+<tr><td>ROOMQ</td><td>Click inside a room: floor area (sft and m²), skirting, wall plaster, ceiling</td></tr>
+<tr><td>ROOMTABLE</td><td>All rooms in one table with totals, CSV for Excel</td></tr>
+<tr><td>TLEN</td><td>Length by layer, with height for brickwork or plaster area</td></tr>
+<tr><td>BCOUNT</td><td>Count doors, windows, fixtures, lights and sockets by block name</td></tr>
+<tr><td>QSSET</td><td>Drawing unit and text height</td></tr>
+</table>
+<a class="btn" href="ArbabQSTools.lsp" download>Download ArbabQSTools.lsp</a>
+</div>
+</div>
+<h3>How to load</h3>
+<ol>
+<li>In AutoCAD type <b>APPLOAD</b>, pick the .lsp file and press Load.</li>
+<li>To load it every time AutoCAD starts: APPLOAD, Startup Suite, Contents, Add.</li>
+<li>For QS tools run <b>QSSET</b> first and choose your drawing unit.</li>
+</ol>
+<p class="note">Wall areas do not deduct door and window openings; use BCOUNT for their numbers and deduct them. Check quantities before using them for billing. Needs full AutoCAD, or AutoCAD LT 2024 and later (older LT versions do not run LISP).</p>
+</div></main>
+<section class="cta"><div class="w">
+<h2>Need a custom LISP or a full takeoff?</h2>
+<p>Arbab Ali Thebo, Senior QS and Surveyor, 17+ years. WhatsApp +92 344 5612046, email arbabalithebo92@gmail.com</p>
+</div></section>
+<footer><div class="w">Free to use and share. Please keep the header inside each file.</div></footer>
+</body></html>
